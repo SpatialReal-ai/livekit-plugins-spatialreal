@@ -5,13 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "livekit-plugins-spatialreal"
 dynamic = ["version"]
-description = "Agent Framework plugin for SpatialReal Avatar"
+description = "Renamed to livekit-plugins-spatialreal-ai; installing this package installs that one"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10.0"
 authors = [{ name = "3DRX", email = "3drxkjy@gmail.com" }]
 keywords = ["voice", "ai", "realtime", "audio", "video", "livekit", "webrtc", "avatar", "spatialreal"]
 classifiers = [
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "Topic :: Multimedia :: Sound/Audio",
@@ -22,8 +23,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = [
-    "livekit-agents>=1.6.6",
-    "spatialreal>=0.2.1",
+    "livekit-plugins-spatialreal-ai>=1.9.1",
 ]
 
 [project.optional-dependencies]
