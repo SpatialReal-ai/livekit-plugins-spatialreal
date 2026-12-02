@@ -12,17 +12,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""SpatialReal avatar plugin for LiveKit Agents."""
+"""Compatibility alias for ``livekit.plugins.spatialreal_ai``.
 
-from livekit.agents import Plugin
+This package was renamed to ``livekit-plugins-spatialreal-ai``. Installing it installs the new
+package, and this module forwards to ``livekit.plugins.spatialreal_ai``, so existing code keeps
+working unchanged.
+"""
 
-from .avatar import (
-    AvatarPlaybackStartedEvent,
-    AvatarProviderConnectionEvent,
-    AvatarSession,
-    SpatialRealException,
-)
-from .log import logger
+import logging
+from dataclasses import dataclass
+from typing import Literal
+
+from livekit.plugins.spatialreal_ai import AvatarSession, SpatialRealException
+
 from .version import __version__
 
 __all__ = [
@@ -34,9 +36,25 @@ __all__ = [
 ]
 
 
-class SpatialRealPlugin(Plugin):
-    def __init__(self) -> None:
-        super().__init__(__name__, __version__, __package__, logger)
+# Kept so existing imports keep working. The plugin no longer emits these events.
+@dataclass(frozen=True)
+class AvatarPlaybackStartedEvent:
+    request_id: str
+    source: str
+    observed_at: float
 
 
-Plugin.register_plugin(SpatialRealPlugin())
+@dataclass(frozen=True)
+class AvatarProviderConnectionEvent:
+    state: Literal["connected", "recovering", "recovered", "failed"]
+    reason: str
+    attempt: int
+    generation: int
+    observed_at: float
+
+
+logging.getLogger("livekit.plugins.spatialreal").warning(
+    "livekit-plugins-spatialreal has been renamed to livekit-plugins-spatialreal-ai. Your code "
+    "keeps working; to drop this notice, depend on livekit-plugins-spatialreal-ai and import "
+    "`from livekit.plugins import spatialreal_ai`."
+)
